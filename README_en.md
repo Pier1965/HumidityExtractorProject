@@ -24,24 +24,24 @@ Shutoff uses **hysteresis** (`Ua_INT_HYSTERESIS`, default $0.5\text{ g/kg}$) to 
 ### Key Features
 - **Dual 128×64 OLED displays** (SSD1306) via a **PCA9548A** I2C multiplexer: one dedicated to indoor readings and one to outdoor readings.
 - **MicroSD CSV data logging** every 10 minutes (and immediately on every fan state change), timestamped via a **DS3231** hardware RTC.
-- **On-demand offline Wi-Fi Access Point (`GMV-esp32`)** toggled via push button:
+- **Always-on offline Wi-Fi Access Point (`GMV-esp32`)**:
   - responsive web dashboard accessible from phone or PC (default `http://192.168.4.1`);
   - **24-hour historical chart** (indoor/outdoor absolute humidity and fan ON intervals);
   - browser-based **DS3231 RTC** date/time synchronization;
-  - wireless **OTA firmware update** by uploading `firmware.bin`.
+  - wireless **OTA firmware update** via the dedicated upload button on the web page (`firmware.bin`).
 - **Fully documented hardware**: single-sided CNC-millable PCB and 3D-printable enclosure + sensor shields.
 
 ---
 
-## Push Button Usage (OLED Display & Access Point)
+## Push Button Usage (OLED Display)
 
-The physical push button connected to `TRIGGER_PIN` (`GPIO 2`) controls both the OLED displays (to prevent burn-in) and the Wi-Fi Access Point:
+The physical push button connected to `TRIGGER_PIN` (`GPIO 2`) controls the OLED displays (to prevent burn-in):
 
 | Press Duration | Condition | Action |
 | :--- | :--- | :--- |
 | **Short** (`50 ms` – `1 s`) | OLEDs are OFF | Temporarily turns the OLEDs ON for **8 seconds** (`DT_OLED`), then turns them off automatically. |
-| **Medium** (`1 s` – `5 s`) | Not in AP mode | Permanently toggles the OLEDs between **always ON** (`OLEDON`) and **always OFF** (`OLEDOFF`). |
-| **Long** (`> 5 s`) | Any state | **Enables or disables** the **Wi-Fi Access Point mode (`APMODE`)** to access the web dashboard, sync the RTC clock, and perform OTA updates. |
+| **Medium** (`1 s` – `5 s`) | Not in `APMODE` state | Permanently toggles the OLEDs between **always ON** (`OLEDON`) and **always OFF** (`OLEDOFF`). |
+| **Long** (`> 5 s`) | Any state | Toggles the `APMODE` state *(reserved in firmware for future extensions; the Wi-Fi Access Point is always active)*. |
 
 *(Button timing thresholds `VERY_SHORT_PRESS_TIME`, `SHORT_PRESS_TIME`, `LONG_PRESS_TIME` are defined in `include/config/hw_settings.h`; `DT_OLED` is defined in `include/config/parametri_funzionamento.h`.)*
 
@@ -88,7 +88,7 @@ pio run -t upload
 pio device monitor
 ```
 
-For **OTA updates**, build with `pio run`, long-press the button to start the AP, connect to `GMV-esp32`, open `http://192.168.4.1`, and upload `.pio/build/esp32dev/firmware.bin`.
+For **OTA updates**, build with `pio run`, connect to the `GMV-esp32` Wi-Fi network (always active), open `http://192.168.4.1`, and use the firmware upload button on the web page to flash `.pio/build/esp32dev/firmware.bin`.
 
 ---
 

@@ -24,24 +24,24 @@ Lo spegnimento avviene con **isteresi** (`Ua_INT_HYSTERESIS`, default $0.5\text{
 ### Funzionalità principali
 - **Doppio display OLED 128×64** (SSD1306) collegati via multiplexer I2C **PCA9548A**: uno dedicato ai dati interni e uno ai dati esterni.
 - **Data logging su microSD** in formato CSV ogni 10 minuti (e ad ogni cambio di stato della ventola), con data e ora mantenute da un orologio hardware **RTC DS3231**.
-- **Access Point Wi-Fi offline (`GMV-esp32`)** attivabile su richiesta tramite pulsante:
+- **Access Point Wi-Fi offline (`GMV-esp32`) sempre attivo all'avvio**:
   - dashboard web responsive raggiungibile da smartphone o PC (default `http://192.168.4.1`);
   - grafico storico delle ultime **24 ore** (umidità assoluta interna/esterna e intervalli di accensione ventola);
   - sincronizzazione data/ora dell'RTC DS3231 direttamente dal browser;
-  - aggiornamento firmware wireless **OTA** tramite caricamento di `firmware.bin`.
+  - aggiornamento firmware wireless **OTA** tramite l'apposito pulsante nella pagina web caricando `firmware.bin`.
 - **Hardware interamente documentato**: PCB monofaccia fresabile a CNC e contenitore + protezioni sensori stampabili in 3D.
 
 ---
 
-## Uso del pulsante (Display OLED e Access Point)
+## Uso del pulsante (Display OLED)
 
-Il pulsante fisico collegato al pin `TRIGGER_PIN` (`GPIO 2`) gestisce sia la visualizzazione sui display OLED (per preservarli dal burn-in) sia l'attivazione dell'Access Point Wi-Fi:
+Il pulsante fisico collegato al pin `TRIGGER_PIN` (`GPIO 2`) gestisce la visualizzazione sui display OLED (per preservarli dal burn-in):
 
 | Durata pressione | Condizione | Azione eseguita |
 | :--- | :--- | :--- |
 | **Breve** (`50 ms` – `1 s`) | OLED spenti | Accende temporaneamente gli OLED per **8 secondi** (`DT_OLED`), poi li spegne automaticamente. |
-| **Intermedia** (`1 s` – `5 s`) | Fuori da modalità AP | Commuta permanentemente gli OLED tra **sempre accesi** (`OLEDON`) e **sempre spenti** (`OLEDOFF`). |
-| **Lunga** (`> 5 s`) | Qualsiasi stato | **Attiva o disattiva** la modalità **Access Point Wi-Fi (`APMODE`)** per accedere alla pagina web, sincronizzare l'orario e fare aggiornamenti OTA. |
+| **Intermedia** (`1 s` – `5 s`) | Fuori da stato `APMODE` | Commuta permanentemente gli OLED tra **sempre accesi** (`OLEDON`) e **sempre spenti** (`OLEDOFF`). |
+| **Lunga** (`> 5 s`) | Qualsiasi stato | Commuta lo stato `APMODE` *(predisposto nel firmware per sviluppi futuri; l'Access Point Wi-Fi è comunque sempre attivo)*. |
 
 *(I tempi di riferimento `VERY_SHORT_PRESS_TIME`, `SHORT_PRESS_TIME`, `LONG_PRESS_TIME` sono definiti in `include/config/hw_settings.h`, mentre `DT_OLED` è in `include/config/parametri_funzionamento.h`.)*
 
@@ -88,7 +88,7 @@ pio run -t upload
 pio device monitor
 ```
 
-Per l'aggiornamento **OTA**, dopo aver compilato con `pio run`, attivare l'AP con una pressione lunga del pulsante, collegarsi alla rete `GMV-esp32`, aprire `http://192.168.4.1` e caricare il file `.pio/build/esp32dev/firmware.bin`.
+Per l'aggiornamento **OTA**, dopo aver compilato con `pio run`, collegarsi alla rete Wi-Fi `GMV-esp32` (sempre attiva), aprire `http://192.168.4.1` e utilizzare l'apposito pulsante sulla pagina web per caricare `.pio/build/esp32dev/firmware.bin`.
 
 ---
 
