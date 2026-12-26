@@ -24,3 +24,4 @@ router.tmp
 
 # Compressed library archives already unpacked in lib/
 lib/*.zip
+sinc.sh
