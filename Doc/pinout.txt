@@ -1,0 +1,69 @@
+Board: esp-32s v1.1 101010 NodeMCU
+//////////////////////////////////////////////////////////////////////////////
+Il protocollo I2C (Inter-Integrated Circuit) è progettato per essere un bus di comunicazione condiviso. Questo significa che puoi collegare decine di sensori e display in parallelo sugli stessi due cavi:
+
+Tutti i pin SDA vanno insieme al GPIO 21.
+Tutti i pin SCL vanno insieme al GPIO 22.
+Tutti condividono GND e 3.3V (o 5V a seconda dell'alimentazione del display).
+
+Ogni dispositivo sul bus I2C risponde a un proprio indirizzo esadecimale univoco, se gli indirizzi sono completamente diversi, non c'è alcun conflitto: l'ESP32 dialoga prima con uno e poi con l'altro sulla stessa identica coppia di fili. Avendo 2 OLED identici e 2 sensori Aht20-BMP280 identici, sarà necessario usare un multiplexer al quale collegare i 2 OLED e i 2 Aht20-BMP280. Il DS3231 può invece essere collegato direttamente.
+//////////////////////////////////////////////////////////////////////////////
+Orologio hardware DS3231 indirizzo 0x68 su I2C
+Vdd 3.3V
+SDA -> P21 ESP32
+SCL -> P22 ESP32
+//////////////////////////////////////////////////////////////////////////////
+Multiplexer PCA9548A per collegare 2 Aht20-BMP280 e due OLED JMDO 96C-1
+SDA PCA9548A -> P21 ESP32
+SCL PCA9548A -> P22 ESP32
+VIN PCA9548A -> 3.3V
+//////////////////////////////////////////////////////////////////////////////
+Aht20 (0x38) - BMP280 (0x76|0x77) ambiente ESTERNO collegato a multiplexer PCA9548A
+Aht20-BMP280 Vdd 3.3V
+Aht20-BMP280 SDA -> SD7 PCA9548A1
+Aht20-BMP280 SCL -> SC7 PCA9548A
+	
+Aht20 (0x38) - BMP280 (0x76|0x77) ambiente INTERNO collegato a multiplexer PCA9548A
+Aht20-BMP280 Vdd 3.3V
+Aht20-BMP280 SDA -> SD2 PCA9548A
+Aht20-BMP280 SCL -> SC2 PCA9548A
+//////////////////////////////////////////////////////////////////////////////
+OLED JMDO 96C-1 (128x64) indirizzo 0x3C
+Vdd 5V
+OLED ambiente DATI ESTERNI collegato a multiplexer PCA9548A
+SCL OLED -> -> SC0 PCA9548A
+SDA OLED -> -> SD0 PCA9548A
+
+OLED ambiente DATI INTERNI collegato a multiplexer PCA9548A
+SCL OLED -> -> SC1 PCA9548A
+SDA OLED -> -> SD1 PCA9548A
+//////////////////////////////////////////////////////////////////////////////
+Pulsante:
+TRIGGER_PIN = 2
+//////////////////////////////////////////////////////////////////////////////
+Micro SD
+Le microSD usano il bus SPI, che richiede 4 segnali dedicati:
+
+MOSI (Master Out Slave In) 		Pin standard ESP32: GPIO 23
+MISO (Master In Slave Out) 		Pin standard ESP32: GPIO 19
+SCK (Clock)										Pin standard ESP32: GPIO 18
+CS (Chip Select)Tipicamente:	GPIO 5 (o qualsiasi altro pin libero)
+VCC 5V
+il modulo HW-125 ha già il regolatore a bordo per cui va alimentato a 5V.
+//////////////////////////////////////////////////////////////////////////////
+Modulo relay level trigger HIGH con bobina a 5V e IN a 3.3V compatibile ESP
+
+(ATTENZIONE: con maggior parte dei relay (LOW trigger ovvero il pin IN 
+deve andare a GND per scattare) occorre alimentare sia la bobina
+che IN a 5V (standard Arduino), per cui con esp32 occorre collegare l'uscita a 3.3V
+del pin dell'ESP alla base di un transistor (2N2222A NPN) con una resistenza da 1kOhm,
+il collettore al pin IN del relay e l'emettitore a GND. In questo modo il relay funziona
+in logica invertita (HIGH). Conviene inoltre mettere 2 resistenze da 10k pull down sulla base verso GND e pull up sul collettore verso 5V per evitare gli effetti delle fluttuazioni del pin
+all'avvio dell'ESP)
+
+Pin 26 ESP	-> IN Relay
+5V					-> DC+
+GND					-> DC-	 
+
+
+							
