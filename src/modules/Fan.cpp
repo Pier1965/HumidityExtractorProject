@@ -1,5 +1,4 @@
 #include "project.h"
-#include "modules/Fan.h"
 void handleFan(){
 	if(StatoVentola == FanState::OFF){
 		if(datiCorrenti.umiditaAss > Ua_INT_TRIGGER){

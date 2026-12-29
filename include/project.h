@@ -4,13 +4,23 @@
 //
 // Config
 //
+// librerie
+//
+#include "config/libs.h"
+//
 // flag di compilazione condizionale
+//
 #include "config/define.h"
+//
 // macro funzioni di compilazione condizionale es. DEBUG_PRINT
 #include "config/prepro_settings.h"
+//
 // configurazione dei pin e dei parametri dell'hw in uso
+//
 #include "config/hw_settings.h"
+//
 // configurazione dei parametri della prova: intervallo di lettuta e Nmax letture
+//
 #include "config/parametri_funzionamento.h"
 //
 // variabili ed oggetti globali
@@ -29,8 +39,6 @@
 #include "modules/APweb.h"
 #include "modules/button.h"
 #include "modules/MicroSSD.h"
-//#include "modules/wifi_conf.h"
-//#include "modules/fs_conf.h"
-//#include "modules/update_stato.h"
+
 
 

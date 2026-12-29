@@ -1,6 +1,4 @@
 #include "project.h"
-#include "modules/oled.h"
-
 //
 void initSCR(){
 	// Inizializzo i due OLED

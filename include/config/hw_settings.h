@@ -61,23 +61,4 @@ constexpr int MUX_CH_INT = 2; // AHTX0 interno
 constexpr int MUX_CH_OLED_EXT = 0; // OLED dati esterni 
 constexpr int MUX_CH_OLED_INT = 1; // OLED dati interni
 //
-// Sensore di temperatura
-//
-// Precisione
-//
-//constexpr int TEMPERATURE_PRECISION = 12;  	// higher resolution 12 bit -> 2^12 = 4092 valori
-									// (125°C-(-55°C))/4096 = 0.0625°C
-// pin Sensore di temperature
-// GPIO where the DS18B20 is connected to
-//constexpr int oneWireBus = 4;
-//
-// Pin del led RGB
-//
-// Gestione RGB led catodo comune
-//      R   C   G   B
-// GPIO 14  Gr  12  13
-//
-// i pin 12, 13 e 14 danno interferenza con altri bus se in pwm
-//constexpr int redPin = 14; 		//25 -> migliore dei  12, 13, 14 
-//constexpr int greenPin = 12; 	// 26
-//constexpr int bluePin = 13; 	// 27
+

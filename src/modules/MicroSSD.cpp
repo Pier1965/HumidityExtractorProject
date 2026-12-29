@@ -1,5 +1,4 @@
 #include "project.h"
-#include "modules/MicroSSD.h"
 
 bool initMicroSD(){
 	// 1. Inizializza il bus SPI con i pin specificati

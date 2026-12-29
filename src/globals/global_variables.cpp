@@ -1,5 +1,4 @@
 #include "project.h"
-//#include "globals/global_variables.h"
 //
 // Stati del sistema
 //

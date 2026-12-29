@@ -40,6 +40,9 @@ void setup() {
 	// Inizializzazione del webserver
 	DEBUG_PRINTLN("Inizializzo il webserver");
 	initWebServer();
+	// Watchdog per riavviare se qualcosa si blocca
+	esp_task_wdt_init(30, true); // timeout 30 secondi, panic=true -> riavvia
+	esp_task_wdt_add(NULL);      // sorveglia il task corrente (loop)
 }
 //
 void loop() {
@@ -54,10 +57,10 @@ void loop() {
 	// 
 	// Gestione stato ventola di estrazione
 	handleFan();
-	// Mettere qui la gestione della pagina web da access poin per lettura grafici
+	// Gestione della pagina web da access poin per lettura grafici
 	// e impostazione soglie di umidità per partenza ventola e impostazione ora
-  // Mettere qui la gestione del funzionamento della ventola di estrazione
   server.handleClient();
   //
-  //
+  // reset del watchdog
+  esp_task_wdt_reset();
 }

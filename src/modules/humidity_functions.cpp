@@ -1,6 +1,4 @@
 #include "project.h"
-#include <math.h>
-#include "modules/humidity_functions.h"
 //
 float calUmiditaAss(float tC, float ur, float pHPa){
   // p passata in hPa e t in C e umidita in percento

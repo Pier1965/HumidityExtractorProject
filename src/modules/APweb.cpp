@@ -1,8 +1,4 @@
 #include "project.h"
-#include <WiFi.h>
-#include <WebServer.h>
-#include <Update.h> 
-#include "modules/APweb.h"
 //
 void initWebServer(){
 	WiFi.mode(WIFI_AP);
@@ -34,6 +30,9 @@ void initWebServer(){
       ESP.restart();
     }, [](){
     	// Callback 2: Eseguita durante il flusso di upload del file
+    	// reset del watchdog per evitare il riavvio se dovessero 
+    	//essere necessari piu dei 30sec impostati in main.cpp
+  		esp_task_wdt_reset();
       HTTPUpload& upload = server.upload();
       if (upload.status == UPLOAD_FILE_START) {
           Serial.printf("Aggiornamento: %s\n", upload.filename.c_str());
@@ -60,7 +59,7 @@ void initWebServer(){
 }
 //
 void handleRoot() {
-  server.send(200, "text/html; charset=utf-8", PAGE);
+  server.send_P(200, "text/html; charset=utf-8", (const char*)index_html, index_html_len);
 }
 //
 void handleStatus() {
@@ -72,13 +71,21 @@ void handleStatus() {
            now.year(), now.month(), now.day(),
            now.hour(), now.minute(), now.second());
 
-  String json = "{\"datetime\":\"";
-  json += dateTime;
-  json += "\",\"relay\":";
-  json += (StatoVentola == FanState::ON) ? "true" : "false";
-  json += "}";
-
-  server.send(200, "application/json", json);
+	char json[256];
+	snprintf(json, sizeof(json),
+		"{\"datetime\":\"%s\",\"relay\":%s,"
+		"\"Tint\":%.1f,\"Test\":%.1f,"
+		"\"Urint\":%.1f,\"Urest\":%.1f,"
+		"\"Uaint\":%.2f,\"Uaest\":%.2f,"
+		"\"Pint\":%.0f,\"Pest\":%.0f}",
+		dateTime,
+		(StatoVentola == FanState::ON) ? "true" : "false",
+		datiCorrenti.temperatura, datiCorrenti_EXT.temperatura,
+		datiCorrenti.umiditaRel,  datiCorrenti_EXT.umiditaRel,
+		datiCorrenti.umiditaAss * 1000.0f, datiCorrenti_EXT.umiditaAss * 1000.0f,
+		datiCorrenti.pressione,   datiCorrenti_EXT.pressione
+	);
+	server.send(200, "application/json", json);
 }
 //
 void handleSetTime() {

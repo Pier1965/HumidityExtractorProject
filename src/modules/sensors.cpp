@@ -1,6 +1,4 @@
 #include "project.h"
-#include <math.h>
-#include "modules/sensors.h"
 //
 // Inizializzazione multiplexer
 void initMux(){

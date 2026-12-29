@@ -1,4 +1,4 @@
-#include "globals/global_objects.h"
+#include "project.h"
 //
 // OLED
 //
@@ -22,31 +22,3 @@ Adafruit_BMP280 bmp_ext;
 //
 WebServer server(80);
 //
-/*
-//
-// strutture per tempo e orario
-//
-String time_string;
-struct tm timeinfo;
-time_t now;
-  // int tm_sec;
-  // int tm_min;
-  // int tm_hour;
-  // int tm_mday;
-  // int tm_mon;
-  // int tm_year;
-  // int tm_wday;
-  // int tm_yday;
-  // int tm_isdst;
-const String dow[7] = {"Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"};
-const String months[12] = {"Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"};
-String Anno;
-String Giorno;
-String Data;
-String Ora;
-String minuti;
-//
-// Led RGB lampeggiante
-//
-LedRGBLampeggiante ledRGB(redPin, greenPin, bluePin);
-*/
